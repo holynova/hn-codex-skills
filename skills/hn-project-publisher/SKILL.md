@@ -1,17 +1,30 @@
 ---
 name: hn-project-publisher
-description: 通过 GitHub 推送独立发布个人 Web 项目到 Cloudflare 并收录到 xiaosang.cc 作品集。新项目走首次发布流程；已发布项目先检查现状，只补缺失或失效环节，按需更新部署。适用于首次上线、发布检查、更新与 GitHub Pages 迁移。
+description: 发布、更新或迁移个人 Web 项目到 Cloudflare，收录到 xiaosang.cc。按项目选择 tools.xiaosang.cc 工具合集、独立站或图库媒体归档。适用于首次上线、批量迁移、发布检查、更新与 GitHub Pages 迁移。
 ---
 
 # HN Project Publisher
 
 ## 发布目标与范围
 
-GitHub 保存源码。静态站优先选择独立的 Cloudflare Pages Git 项目；已有 Worker 使用 Workers Builds 连接该项目仓库。访客使用项目自定义域名，作品集通过卡片链接收录。生产托管使用 Cloudflare。
+GitHub 保存各项目源码。生产沿用现有 Cloudflare 免费方案和自有域名。按本作品集的约束在无需备案、绑卡或开通付费服务的范围内选型。涉及新费用或改用其他平台时报告实际缺口，由用户决定。
 
 **单一分支（强制）**：每个仓库只使用其已核实的一个主分支作为源码与发布来源。项目沿用现有 `main` 或 `master`，作品集使用 `master`；代码、README、Wrangler 配置与作品数据均在各自同一主分支维护。不得为了 Cloudflare 新建 `cloudflare`、`cloudflare-migration`、`deploy`、`gh-pages` 等发布分支，也不得另建长期维护的构建产物分支。
 
-**推送即发布**：每个站点绑定自己的仓库和生产分支。由 Cloudflare 构建、部署该提交并记录部署结果。日常发布机只需要 Git 写权限。独立站的构建不得读取相邻仓库、个人目录或未声明的本地文件。迁移共享站点时，先验证独立站、深链和静态资源，再移除旧挂载。
+Git 推送保存发布来源。根据实际配置验证 Git 集成的生产部署，或从固定提交构建并用指定的 Direct Upload 流程发布。记录源码 SHA、部署版本和线上内容。
+
+## 选择发布方式
+
+更新既有项目时先检查当前入口和部署，沿用已验证的方式。首次发布或获准改变入口时按下表选择。
+
+| 项目 | 发布目标 |
+| --- | --- |
+| 可在子路径运行的无状态静态工具 | 默认加入 `hub-tools`，入口为 `https://tools.xiaosang.cc/<slug>/`。[工具合集](references/tools-hub-publishing.md) |
+| 需要独立入口、独立浏览器来源或站点级路由的应用，或依赖 SSR、API、bindings 的应用 | 按项目现有配置使用独立 Pages 或 Worker，自定义域名下构建根路径。已有浏览器数据先核实当前 origin 和存储契约。[独立站](references/cloudflare-publishing.md) |
+| `xiaosang-gallery` | 前端由 `gallery.xiaosang.cc` 的 Pages Git 项目构建。历史媒体由 `gallery-media.xiaosang.cc` 的归档项目直接返回。[图库归档](references/cloudflare-publishing.md#图库与历史媒体) |
+| 作品集首页 | `holynova/holynova.github.io` 的 `master` 发布到 `xiaosang-portfolio`。用线上作品数据验证部署结果。[作品集](references/portfolio-updates.md) |
+
+批量迁移先核对全部项目的源码、现网版本与入口。沿用稳定仓库标识。为每个项目记录目标、适用检查、迁移结果或具体阻塞。分类时核实存储、登录、服务工作线程、API 和共享路由。含浏览器数据的项目先在原 origin 测试读取和写入，只有确认数据迁移路径及回退方式之后才切换 origin。
 
 完整发布包含项目上线、GitHub 仓库 Homepage 更新、作品集收录及作品集自身的 Cloudflare 发布。GitHub Profile (`holynova/holynova`) 沿用原有同步流程；用户只指定 xiaosang.cc 时只更新该作品集。仅准备材料、审阅或局部修复时不扩展成完整发布。复用当前与既有授权，不重复确认已经授权的操作；缺少某个外部动作的授权时先准备具体改动，只暂停该动作。
 
@@ -32,9 +45,9 @@ GitHub 保存源码。静态站优先选择独立的 Cloudflare Pages Git 项目
 
 ### 1. 核实项目与发布来源
 
-- 检查 Git 状态、remote、实际默认分支、npm/lockfile、框架构建与现有 Wrangler 配置，确定唯一主分支并保护已有修改。只补齐缺失的 Git/npm 元数据。需要隔离工作区时使用该主分支提交的干净 checkout 或 detached worktree，不为发布创建新分支。
-- 确认 GitHub owner/repo、Cloudflare account、Worker name、最终域名与可部署目录；仓库名和域名 slug 可不同，如 `keyboard_sentence` → `keyboard-sentence`，复用已存在的映射，检查命名碰撞。
-- 读取 [references/cloudflare-publishing.md](references/cloudflare-publishing.md) 完成 Cloudflare 账户、域名绑定与构建检查。纯静态输出可直接发布；SSR/API 项目沿用适配 Workers 的入口与 bindings，不能把服务端源码当静态文件上传。
+- 检查 Git 状态、远端、默认分支、包管理器、锁文件、框架构建与现有部署配置。使用项目工具链，默认用 pnpm。从主分支的干净提交发布，避免打包本地未提交内容。
+- 确认 GitHub owner/repo、Cloudflare 账户和发布项目、最终地址及产物目录。仓库名和 slug 可以不同，如 `keyboard_sentence` 对应 `keyboard-sentence`。复用已有映射并检查路径冲突。
+- 读取上表对应参考文档。SSR 或 API 项目沿用适配运行时的入口与 bindings。
 - GitHub 初始化、版本与推送细节见 [references/github-publishing.md](references/github-publishing.md)。需要发布应用变更时在构建前递增项目版本并在页面显示；仅检查或更新仓库/作品集元数据不自动递增应用版本。保留已有版本机制。
 
 ### 2. 准备页面与生产产物
@@ -46,7 +59,7 @@ GitHub 保存源码。静态站优先选择独立的 Cloudflare Pages Git 项目
   <script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script>
   ```
 
-- 自定义域名运行在根路径 `/`，移除旧 Pages 的 `/<repo>/` base、硬编码资源前缀及生产环境旧链接。沿用 `dist/`、`build/`、`docs/` 或静态目录，不为 Cloudflare 强制改成 `docs/`。需要双平台时分别构建对应 base。
+- 按最终入口构建 base。工具合集使用 `/<slug>/`，独立域名通常使用 `/`。检查资源、导航、动态加载和分享链接。需要双入口时按各自 base 构建并验证。
 - 将该站点的构建命令、输出目录与云端发布配置保存在项目中；检查静态上传边界，根目录部署时使用 `.assetsignore`。运行项目原有检查、生产构建以及适用于 Worker 的 Wrangler dry-run，并测试真实页面、资源和路由。
 
 ### 3. 截图、二维码与 README
@@ -55,7 +68,7 @@ GitHub 保存源码。静态站优先选择独立的 Cloudflare Pages Git 项目
 - 二维码编码最终 Cloudflare HTTPS 地址，与 README、仓库 Homepage 和作品集 Demo 保持一致：
 
   ```bash
-  npx qrcode -o assets/qr.png "https://<project-slug>.xiaosang.cc/"
+  pnpm dlx qrcode -o assets/qr.png "$demo_url"
   ```
 
 - 先读取 [references/readme-workflow.md](references/readme-workflow.md)：保留已有有效 README，补齐缺失语言与过时信息；无 README 时默认创建英文 `README.md` 与中文 `README.zh-CN.md`。优先使用 `beautify-github-readme`，缺失时按固定来源自动安装，失败则使用 [内置模板](references/readme-template.md)。已有双语内容合格时直接复用，不为美化制造改动。
@@ -72,7 +85,7 @@ GitHub 保存源码。静态站优先选择独立的 Cloudflare Pages Git 项目
 ### 4. 发布并验证项目
 
 - 只提交本次明确文件，推送到已核实的唯一主分支；复用正确远端。代码与部署配置一并在该分支维护，不使用 Cloudflare 专用分支或 Action。仅在授权包含创建公开仓库且没有目标仓库时使用 `gh repo create`。
-- 跟踪该提交触发的 Cloudflare 构建和生产部署，记录 SHA、站点、部署 ID 与域名。Git push、dry-run 和上传成功均不能替代线上验证。
+- Git 集成项目跟踪源码 SHA 的生产构建与部署。工具合集用完整注册表发布，避免覆盖其他应用。记录 SHA、站点、部署 ID 与域名。
 - 验证自定义域名的 HTTPS、当前内容/版本、关键 JS/CSS/图片、路由刷新和核心功能；重试有上限，TLS 失败不可用 `curl -k` 算成功。
 - 项目验证后，将 GitHub Homepage 设置为该 Cloudflare 地址。若之前因域名未就绪标注为待验证，更新 README 后提交推送；生产产物含 README 时同步重建部署。
 
@@ -80,7 +93,7 @@ GitHub 保存源码。静态站优先选择独立的 Cloudflare Pages Git 项目
 
 读取 [references/portfolio-updates.md](references/portfolio-updates.md)。先验证项目，再将同一 Demo 地址与截图写入作品集；按仓库 URL/name 更新现有条目，避免重复。
 
-`holynova/holynova.github.io` 的 **`master` 是唯一作品数据来源**，当前配置的 Worker 为 **`xiaosang-portfolio`**。保留真实的 `categories[].repos[]` 结构，使用 `url` 存 GitHub Repo、`homepage` 存 Cloudflare Demo。运行作品集检查后提交推送，跟踪 master 推送触发的作品集 Worker 部署。
+`holynova/holynova.github.io` 的 **`master` 是唯一作品数据来源**，当前配置的 Worker 为 **`xiaosang-portfolio`**。以 `categories[].repos[]` 中的 `url` 标识仓库，用 `homepage` 存 Demo。运行作品集检查后提交推送，并按作品集参考文档验证或补齐部署。
 
 回读 `https://xiaosang.cc/data/repos.json` 与发布提交比较，打开作品卡片检查截图及 Repo/Demo 跳转。仅推送作品集仓库或等待 GitHub Pages 不算 xiaosang.cc 已更新。
 
@@ -90,7 +103,7 @@ GitHub 保存源码。静态站优先选择独立的 Cloudflare Pages Git 项目
 
 ```text
 Project: GitHub URL / source branch + commit / app version
-Cloudflare: Worker / custom domain / deployment ID / HTTPS and UI checks
+Cloudflare: deployment method / project / URL / deployment ID / HTTPS and UI checks
 Assets: screenshot viewport / QR target / README and version validation
 GitHub metadata: Homepage / visible Repo link / Umami status
 Portfolio: master commit / xiaosang-portfolio deployment / live JSON + card checks

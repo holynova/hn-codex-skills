@@ -8,7 +8,7 @@
 
 新项目默认英文 `README.md` + 中文 `README.zh-CN.md`，分别采用下面模板的对应语言，顶部加入 `[English](./README.md) | [简体中文](./README.zh-CN.md)`。每份都保留截图、Demo、Repo、二维码、运行及部署命令；资产共用，说明本地化。已有命名与主语言优先。
 
-下方为兼容已有项目的单文件双语模板；不要为了套模板拆分已有文件。OWNER、REPO、PROJECT-SLUG 与项目名需替换为实际值；运行命令按项目 scripts 调整。
+下方为单文件双语模板。OWNER、REPO、DEMO-URL 与项目名使用实际值。运行命令使用项目 scripts。部署段写明实际目标。Git 集成写明生产分支，合集链接至维护中的合集发布手册，独立手动部署写明仓库维护的发布命令。
 
 ````markdown
 # Project Name / 项目名
@@ -21,7 +21,7 @@ English: Concise summary of the project and its key features.
 
 ## 在线体验 / Live Demo
 
-- [Cloudflare Demo](https://PROJECT-SLUG.xiaosang.cc/)
+- [Cloudflare Demo](DEMO-URL)
 - [GitHub Repo](https://github.com/OWNER/REPO)
 
 <img src="./assets/qr.png" width="180" alt="扫码访问 Cloudflare 在线体验">
@@ -29,27 +29,21 @@ English: Concise summary of the project and its key features.
 ## 本地运行 / Run locally
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 ## 发布 / Deploy
 
-```bash
-git push origin HEAD
-```
-
-Cloudflare Pages / Workers Builds · Custom Domain: `PROJECT-SLUG.xiaosang.cc`
-
-源码与部署配置使用同一个主分支；推送到已绑定的生产分支后由 Cloudflare 构建并部署。
+DEPLOY-INSTRUCTIONS
 ````
 
 生成二维码与校验（从项目目录执行，skill-dir 是实际技能位置）：
 
 ```bash
 mkdir -p assets
-npx qrcode -o assets/qr.png "https://PROJECT-SLUG.xiaosang.cc/"
-node <skill-dir>/scripts/validate_release_readme.mjs README.md "https://github.com/OWNER/REPO" "https://PROJECT-SLUG.xiaosang.cc/" 500 500 --screenshot assets/screenshot.png --preserve-length
+pnpm dlx qrcode -o assets/qr.png "$demo_url"
+node <skill-dir>/scripts/validate_release_readme.mjs README.md "https://github.com/OWNER/REPO" "$demo_url" 500 500 --screenshot assets/screenshot.png --preserve-length
 ```
 
 双文件时再传 `--companion README.zh-CN.md`（按实际文件名调整）。
