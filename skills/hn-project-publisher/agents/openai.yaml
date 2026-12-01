@@ -1,4 +1,4 @@
 interface:
   display_name: "HN 项目发布"
-  short_description: "Cloudflare 首次发布与已发布项目查缺补漏，支持 xiaosang.cc 作品集收录"
-  default_prompt: "使用 $hn-project-publisher 先判断这个项目是否已发布；新项目完成 Cloudflare 首次发布和作品集收录，已发布项目只检查并补齐必要环节。"
+  short_description: "选择工具合集或独立 Cloudflare 部署，迁移并收录到 xiaosang.cc"
+  default_prompt: "使用 $hn-project-publisher 核对现有入口和数据依赖，按工具合集或独立站流程发布，验证线上结果并更新作品集。"
