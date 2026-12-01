@@ -6,7 +6,7 @@
 
 1. 核实仓库、旧入口、浏览器数据、路由依赖和可公开产物。合集工具共享浏览器 origin。需要隔离凭据或浏览器数据的应用使用独立入口。注册表的构建器从公开 GitHub 提交取文件，私有仓库沿用已授权的配置和可见性。
 2. 用 `/<slug>/` 构建，检查 CSS、JavaScript、图片、动态数据、页面刷新和重定向。分享卡和二维码应产生最终 URL。检查服务工作线程 scope；它只应管理该工具的子路径。在预览中验证其他工具的入口及不存在的路径仍按预期响应。
-3. 将可公开、可重建的静态产物提交到该应用的已核实主分支。注册表 `scripts/tools-hub.json` 记录 `slug`、必要时不同的 `repository`、`title`、完整 `commit` 和 `artifact`。使用已推送可读取的 40 位 SHA。按手册指定单文件、产物目录或一组公开文件，并包含入口 `index.html`。应用级 `_headers`、`_redirects`、`_routes.json`、`_worker.js` 需要明确的站点级路由决定。构建脚本会拒绝这些文件。
+3. 将可公开、可重建的静态产物提交到该应用的已核实主分支。注册表 `scripts/tools-hub.json` 记录 `slug`、必要时不同的 `repository`、`title`、完整 `commit` 和 `artifact`。使用已推送可读取的 40 位 SHA。按手册指定单文件、产物目录或一组公开文件，并包含入口 `index.html`。保持已有目录可见性。原本隐藏或没有收录的公开项目标 `hidden: true`，验证目录不展示且直接链接可用。应用级 `_headers`、`_redirects`、`_routes.json`、`_worker.js` 需要明确的站点级路由决定。构建脚本会拒绝这些文件。
 
 ## 预览与生产
 
