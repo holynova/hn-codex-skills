@@ -16,6 +16,6 @@
 
 ## 迁移旧入口
 
-1. 切换前记录旧入口、源部署、仓库 Homepage、作品集条目、依赖和可恢复版本。先验证新入口，再为明确迁移的旧路径配置跳转。当前旧主域名路径使用账号级 Bulk Redirect，分别匹配无尾斜杠、带尾斜杠及下级路径。保留查询参数和下级路径后缀。避免把同域其他项目或子域名纳入规则。[Bulk Redirect 行为](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/how-it-works/)
+1. 切换前记录旧入口、源部署、仓库 Homepage、作品集条目、依赖和可恢复版本。验证新入口后，用账号级 Bulk Redirect 匹配旧主域名入口有无尾斜杠两种写法，保留查询参数。确认旧深链及旧版静态资源在目标地址可用后，才启用子路径匹配和保留后缀。若旧版脚本或媒体仍依赖旧地址，保留这些路径，只跳转已验证的页面。[Bulk Redirect 行为](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/how-it-works/)
 2. 测试旧 URL 的状态码、`Location`、深层资源与跟随后最终结果。验证新站后统一 README、二维码、仓库 Homepage 和作品集 Demo。批次表逐项目记录实际状态。
 3. 观察期间保留旧挂载和已验证版本。入口回退时只撤回本批次跳转，再恢复元数据。保留合集可访问，照顾缓存过 301 的访客。停用旧挂载前核实依赖和回退方式，并确认范围和现网证据。涉及效果比较时，切换前保存同线路、同时间段和同冷缓存条件的浏览器基线。HTTP 探测单独记录运营商、失败及响应时间。
