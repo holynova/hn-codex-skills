@@ -71,7 +71,7 @@ Git 推送保存发布来源。根据实际配置验证 Git 集成的生产部�
   pnpm dlx qrcode -o assets/qr.png "$demo_url"
   ```
 
-- 先读取 [references/readme-workflow.md](references/readme-workflow.md)：保留已有有效 README，补齐缺失语言与过时信息；无 README 时默认创建英文 `README.md` 与中文 `README.zh-CN.md`。优先使用 `beautify-github-readme`，缺失时按固定来源自动安装，失败则使用 [内置模板](references/readme-template.md)。已有双语内容合格时直接复用，不为美化制造改动。
+- 先读取 [references/readme-workflow.md](references/readme-workflow.md)：保留已有有效 README，补齐缺失语言与过时信息；无 README 时默认创建英文 `README.md` 与中文 `README.zh-CN.md`。默认走 `beautify-github-readme`：缺失时按固定来源优先通过 `skills add`（或 `skill-installer`）自动安装后立即使用；仅在断网、安装不可用/失败或目录冲突时才应急降级到 [内置模板](references/readme-template.md) 并说明原因。已有双语内容合格时直接复用，不为美化制造改动。
 - 两种语言均包含真实截图、Repo、Cloudflare Demo、二维码、本地运行及发布命令，未验证地址先标为待验证。新写简介保持中文 ≤500 汉字、英文 ≤500 单词；不因字数限制删减已有技术文档。
 - 从技能目录运行校验器，参数路径指向项目；不要假设项目已复制技能脚本：
 
