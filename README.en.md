@@ -1,7 +1,7 @@
 <p align="right"><a href="README.md">中文</a></p>
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="HN Codex Skills — a curated Codex skills collection: a terminal window on the right shows the one-line npx install command and the count of 30 skills by category">
+  <img src="./assets/readme/hero.svg" width="100%" alt="HN Codex Skills — a curated Codex skills collection: a terminal window on the right shows the one-line npx install command and the count of 32 skills by category">
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
   <a href="https://github.com/holynova/hn-codex-skills">GitHub Repository</a>
 </p>
 
-A curated Codex skills collection: high-frequency workflows for shipping, UI polish, creative work and system diagnostics, captured as skills so you never re-explain complex rules to an AI. 30 skills, one `npx` command to install into any Codex setup.
+A curated Codex skills collection: high-frequency workflows for shipping, UI polish, creative work and system diagnostics, captured as skills so you never re-explain complex rules to an AI. 32 skills, one `npx` command to install into any Codex setup.
 
 
 The publishing skill fills missing Chinese or English documentation and reuses complete bilingual READMEs.
@@ -32,7 +32,9 @@ The publishing skill fills missing Chinese or English documentation and reuses c
 | Skill | In one line |
 | --- | --- |
 | [hn-start](skills/hn-start/SKILL.md) | Restate a new project brief, clarify decisions that affect delivery, and challenge assumptions |
-| [hn-project-publisher](skills/hn-project-publisher/SKILL.md) | First-time web project release and release checks: fill gaps only, never re-release |
+| [hn-project-publisher](skills/hn-project-publisher/SKILL.md) | End-to-end web release orchestrator: coordinates completeness checks, analytics, bilingual README, Cloudflare deploy, and portfolio sync |
+| [hn-cloudflare-deploy](skills/hn-cloudflare-deploy/SKILL.md) | Cloudflare deploy & migration: tools hub, standalone sites or gallery archive, plus HTTPS and route verification |
+| [hn-portfolio-sync](skills/hn-portfolio-sync/SKILL.md) | `xiaosang.cc` portfolio sync: update entries & screenshots, deploy, verify live JSON, and sync GitHub Profile |
 | [hn-chrome-extension-publisher](skills/hn-chrome-extension-publisher/SKILL.md) | Chrome extension publishing: Manifest V3 audit, packaging, SHA256 verification, submission guidance |
 
 ### UI Polish & Visual Assets
@@ -87,7 +89,7 @@ The publishing skill fills missing Chinese or English documentation and reuses c
 Requires Node.js 18+. Installs to `$CODEX_HOME/skills` by default (`~/.codex/skills` if unset).
 
 ```bash
-# Install all 30 skills
+# Install all 32 skills
 npx github:holynova/hn-codex-skills install
 
 # Install just one
@@ -106,7 +108,7 @@ The installer preflights and stages all targets, replaces atomically, and rolls 
 ```
 hn-codex-skills/
 ├── bin/install.mjs        npx installer CLI (allowlist validation + atomic replace + rollback)
-├── skills/                30 active skills (each with SKILL.md; art skills include must-read examples)
+├── skills/                32 active skills (each with SKILL.md; art skills include must-read examples)
 ├── backup/                6 archived skills (overlapping features / legacy flows, never install)
 ├── tests/                 Automated tests (installer, release flow, Chrome packaging safety)
 ├── CHANGELOG.md

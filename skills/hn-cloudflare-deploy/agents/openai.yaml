@@ -1,0 +1,4 @@
+interface:
+  display_name: "HN Cloudflare 部署"
+  short_description: "将个人 Web 项目部署或迁移到 Cloudflare（工具合集、独立站或图库归档）并完成 HTTPS 与路由验收"
+  default_prompt: "使用 $hn-cloudflare-deploy 核实项目入口与数据依赖，按工具合集、独立站或图库归档流程部署到 Cloudflare，并完成 HTTPS、资源与路由验收。"

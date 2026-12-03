@@ -53,7 +53,7 @@ test("installs every bundled skill into an isolated directory", () => withTempDi
   assert.equal(result.status, 0, result.stderr);
   const installed = fs.readdirSync(target, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."));
-  assert.equal(installed.length, 30);
+  assert.equal(installed.length, 32);
   for (const entry of installed) {
     assert.ok(fs.existsSync(path.join(target, entry.name, "SKILL.md")));
     assert.ok(fs.existsSync(path.join(target, entry.name, "agents", "openai.yaml")));
@@ -290,6 +290,55 @@ test("installs hn-daily suite skills intact and free of local user paths", () =>
       const installedText = fs.readFileSync(path.join(target, name, file), "utf8");
       assert.equal(installedText, sourceText, `${name}/${file}`);
       assert.doesNotMatch(installedText, /\/Users\//, `Local user path leaked in ${name}/${file}`);
+    }
+  }
+}));
+
+test("installs hn-project-publisher suite skills intact and free of local user paths", () => withTempDir((temp) => {
+  const target = path.join(temp, "skills");
+  const suiteFiles = {
+    "hn-project-publisher": [
+      "SKILL.md",
+      "agents/openai.yaml",
+      "references/existing-project-checks.md",
+      "references/github-publishing.md",
+      "references/readme-template.md",
+      "references/readme-workflow.md",
+      "scripts/validate_release_readme.mjs",
+      "scripts/validate_release_version.mjs",
+    ],
+    "hn-cloudflare-deploy": [
+      "SKILL.md",
+      "agents/openai.yaml",
+      "references/cloudflare-publishing.md",
+      "references/tools-hub-publishing.md",
+    ],
+    "hn-portfolio-sync": [
+      "SKILL.md",
+      "agents/openai.yaml",
+      "references/portfolio-updates.md",
+    ],
+  };
+
+  for (const [name, files] of Object.entries(suiteFiles)) {
+    const result = runInstaller(["install", name, "--path", target]);
+    assert.equal(result.status, 0, result.stderr);
+    for (const file of files) {
+      const sourceText = fs.readFileSync(path.join(repoRoot, "skills", name, file), "utf8");
+      const installedText = fs.readFileSync(path.join(target, name, file), "utf8");
+      assert.equal(installedText, sourceText, `${name}/${file}`);
+      assert.doesNotMatch(installedText, /\/Users\//, `Local user path leaked in ${name}/${file}`);
+      if (file.endsWith(".md")) {
+        const proseOnly = installedText
+          .replace(/```[\s\S]*?```/g, "")
+          .replace(/`[^`\n]+`/g, "");
+        for (const match of proseOnly.matchAll(/\]\(([^)]+\.md)(?:#[^)]*)?\)/g)) {
+          const relTarget = match[1];
+          if (/^https?:\/\//i.test(relTarget)) continue;
+          const resolved = path.resolve(path.dirname(path.join(target, name, file)), relTarget);
+          assert.ok(fs.existsSync(resolved), `Broken relative link ${relTarget} in ${name}/${file}`);
+        }
+      }
     }
   }
 }));

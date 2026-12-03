@@ -1,4 +1,4 @@
 interface:
-  display_name: "HN 项目发布"
-  short_description: "选择工具合集或独立 Cloudflare 部署，迁移并收录到 xiaosang.cc"
-  default_prompt: "使用 $hn-project-publisher 核对现有入口和数据依赖，按工具合集或独立站流程发布，验证线上结果并更新作品集。"
+  display_name: "HN 项目发布总控"
+  short_description: "编排体检、统计、README、Cloudflare 部署与 xiaosang.cc 作品集收录的端到端发布总控"
+  default_prompt: "使用 $hn-project-publisher 评估项目新老状态与缺口，按需编排体检、统计、双语 README、hn-cloudflare-deploy 与 hn-portfolio-sync 完成发布与验收。"

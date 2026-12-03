@@ -88,7 +88,7 @@ wrangler.toml
 
 证书传播可有限重试（例如最多 6 次、间隔 10 秒）。仍失败则报告「已部署，域名/TLS 待就绪」，不要无限轮询、禁用证书校验或将故障地址加入作品集。部署失败检查具体错误并修复可处理项，权限或额度受阻时保留产物与配置，不改投未要求的平台。
 
-项目验证成功后更新仓库 Homepage，然后执行 [portfolio-updates.md](portfolio-updates.md)；作品集需要自己的独立部署。
+项目验证成功后，按本次范围由上游发布编排技能（`hn-project-publisher`）更新仓库 Homepage，并交给 `hn-portfolio-sync` 收录和独立部署作品集。
 
 ## 图库与历史媒体
 

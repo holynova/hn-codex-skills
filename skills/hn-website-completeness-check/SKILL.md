@@ -56,7 +56,7 @@ description: 检查现有网站或 Web 项目是否缺少 favicon、可见 GitHu
 - 图片分享卡片：hn-share-card。
 - 图片密集列表：hn-image-loading-optimizer。
 - 布局排版与工具交互：hn-ui-layout-typography-audit、hn-tool-ui-polisher。
-- 用户要求统计：hn-web-analytics；要求发布/作品集补齐：hn-project-publisher。
+- 用户要求统计：hn-web-analytics；仅部署或迁移 Cloudflare：hn-cloudflare-deploy；仅更新作品集：hn-portfolio-sync；完整发布或全链路补齐：hn-project-publisher。
 
 这些是可选路由，未安装时按当前项目直接处理，不依赖它们才能完成检查。**沿用每个仓库唯一主分支；不为检查/Cloudflare 发布新建发布分支或 Action。** 发布只在已授权范围内进行；已发布项目只补必要目标。
 

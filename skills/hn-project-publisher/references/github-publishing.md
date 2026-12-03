@@ -1,6 +1,6 @@
 # GitHub Source Publishing
 
-GitHub 保存源码和仓库元数据。生产发布按项目选择 [合集 Direct Upload](tools-hub-publishing.md) 或 [独立站](cloudflare-publishing.md)。
+GitHub 保存源码和仓库元数据。生产发布交给 `hn-cloudflare-deploy`（按项目选择工具合集 Direct Upload 或独立站）。
 
 已发布项目先走 [existing-project-checks.md](existing-project-checks.md)，仅对实际缺口或待发布变更使用下方操作。已满足的配置与元数据只检查、复用，不重复初始化、提交或写入。
 

@@ -2,7 +2,7 @@
 
 主入口为 `https://xiaosang.cc/`，源码仓库为 `holynova/holynova.github.io`。它的作品集 Worker 与各项目的生产站点分别部署。
 
-已发布项目先检查现有收录与线上内容。条目、截图和链接均准确且线上与 master 一致时，复用现状并跳过本参考的写入/部署步骤。只修复实际缺口；仓库已正确但线上落后时仅补部署，不制造重复提交。详细判断见 [existing-project-checks.md](existing-project-checks.md)。
+已发布项目先检查现有收录与线上内容。条目、截图和链接均准确且线上与 master 一致时，复用现状并跳过本参考的写入/部署步骤。只修复实际缺口；仓库已正确但线上落后时仅补部署，不制造重复提交。完整已发布项目的跨环节判断另见 `hn-project-publisher` 的已发布项目检查清单。
 
 执行用户授权范围内的目标。完整发布沿用 GitHub Profile 同步；只要求 xiaosang.cc 时不额外修改 Profile。某个目标受阻，继续另一个独立目标并记录状态。只有验证通过的 HTTPS 地址才能成为可用 Demo。
 

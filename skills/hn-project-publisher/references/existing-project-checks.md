@@ -24,7 +24,7 @@
 | xiaosang.cc 收录 | 检查线上条目、截图及 Repo/Demo；正确则跳过 | 查找现有条目并补缺失/错误字段或截图；无条目才新增，不重复收录 |
 | GitHub Profile（范围包含时） | 已正确展示则复用 | 只补缺少/错误的项目行、链接或图片 |
 
-按缺口读取 [工具合集](tools-hub-publishing.md)、[独立站](cloudflare-publishing.md)、[GitHub](github-publishing.md)、[README 模板](readme-template.md) 或 [作品集](portfolio-updates.md)。
+按缺口委派或读取对应文档：Cloudflare 部署与迁移（工具合集 / 独立站 / 图库）交给 `hn-cloudflare-deploy`，作品集与 Profile 收录交给 `hn-portfolio-sync`，统计交给 `hn-web-analytics`，GitHub 与版本见 [GitHub](github-publishing.md)，README 见 [README 工作流](readme-workflow.md) 与 [README 模板](readme-template.md)。
 
 ## 3. 决定哪些目标需要发布
 

@@ -16,6 +16,8 @@ const skillNames = [
   "hn-visual-asset-pipeline",
   "hn-xiaohei-draw",
   "hn-project-publisher",
+  "hn-cloudflare-deploy",
+  "hn-portfolio-sync",
   "hn-chrome-extension-publisher",
   "hn-ui-layout-typography-audit",
   "hn-ui-check",

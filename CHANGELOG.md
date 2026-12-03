@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-<<<<<<< HEAD
+- Split `hn-project-publisher` into a thin end-to-end release orchestrator composing standalone `hn-cloudflare-deploy` (Cloudflare tools hub / standalone / gallery archive deployment and HTTPS/route verification) and `hn-portfolio-sync` (`xiaosang.cc` portfolio sync, live JSON readback, and GitHub Profile sync), while aligning with `beautify-github-readme`, `hn-web-analytics`, and `hn-website-completeness-check`.
 - Add `hn-daily` orchestrator skill composing parallel software updates (`hn-ai-software-update`) and 7-day token telemetry (`hn-token-stats`) followed by serial skills sync (`hn-skills-sync`) and Mole disk cleanup/optimization (`hn-clean`).
 - Add `hn-ai-software-update` to inventory and concurrently upgrade AI CLIs, Mole, `skills` CLI, and macOS AI apps across Homebrew, npm, pnpm (including legacy v5 shims), uv/pipx/cargo, and native self-updaters.
 - Add `hn-skills-sync` to update third-party skills (`skills update -g -y`) and sync allowlisted `holynova/hn-codex-skills` skills across Codex, `.agents`, Claude, and Gemini/Antigravity directories while excluding `backup/`.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "HN 作品集同步"
+  short_description: "维护 xiaosang.cc 作品集条目、截图与 Cloudflare 发布，并按需同步 GitHub Profile"
+  default_prompt: "使用 $hn-portfolio-sync 核对已验证的 Demo 地址与截图，更新 xiaosang.cc 作品集数据、发布并回读线上 repos.json 验证。"
